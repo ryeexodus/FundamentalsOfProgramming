@@ -1,0 +1,85 @@
+import java.util.Scanner;
+
+public class Pretest_3002__Prilles_RyeExodus {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println(" --- Monthly Bills --- \n");
+
+
+        //kWh each household,
+        // --> while loop to ensure not negative
+        // --> error and reprompt
+
+        // cost multiply 0.15.
+        // if  < 100, subtract 10
+        //final bill cannot be less than 0
+        // Output: display individual bill amount
+        //Display Total Revenue, Average Bill Amount
+
+        int numHouseholds;
+        double totalRevenue;
+        double totalAverage;
+
+        System.out.print("Enter the number of households: ");
+        numHouseholds = scanner.nextInt();
+
+
+
+
+        double[] perkWh = new double[numHouseholds];
+
+        //Ask How many households - then for loop
+        for (int i = 0; i < perkWh.length; i++) {
+
+            boolean validPower;
+
+            do {
+                System.out.print("Household # " + (i + 1) + "\nEnter pWh: ");
+                perkWh[i] = scanner.nextDouble();
+
+                if (perkWh[i] < 0) {
+                    System.out.println("Error. Cannot be Negative");
+                    validPower = false;
+                } else {
+                    validPower = true;
+                }
+
+            } while (!validPower);
+        }
+
+        //Calculate
+        for (int i = 0; i < perkWh.length; i++) {
+
+            double tier1 = 0.12;
+            double tier2 = 0.15;
+            double tier3 = 0.20;
+
+            /*
+        ● Tier 1 (0–200 kWh): ₱ 0.12 per kWh
+        ● Tier 2 (201–500 kWh): ₱ 0.15 per kWh
+        ● Tier 3 (501+ kWh): ₱ 0.20 per kWh
+         */
+
+            if (perkWh[i] <= 200) {
+                if(perkWh[i] <= 99 ){
+                    perkWh[i] -= 10;
+                    System.out.println("Less than 100kWh. Discounted");
+
+                }
+                perkWh[i] = perkWh[i] * tier1;
+            } else if (perkWh[i] <= 501) {
+                perkWh[i] = perkWh[i] * tier2;
+            } else {
+                perkWh[i] = perkWh[i] * tier3;
+            }
+
+        }
+
+        for( int i = 0; i < perkWh.length; i++){
+            System.out.printf("Cost %.2f %n", perkWh[i]);
+        }
+
+    }
+}
+
